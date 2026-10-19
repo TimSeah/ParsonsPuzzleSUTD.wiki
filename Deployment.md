@@ -1,5 +1,3 @@
-# Deployment
-
 ## Docker Compose
 
 `docker-compose.yml` in the repository root builds each service from its own folder.

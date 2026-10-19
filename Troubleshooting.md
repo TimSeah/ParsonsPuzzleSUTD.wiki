@@ -1,5 +1,3 @@
-# Troubleshooting
-
 | Problem | What to check |
 | --- | --- |
 | "Can't load puzzles from the server" | The backend isn't reachable. Check it is running on port 5001 and that `VITE_API_BASE_URL` matches. Restart Vite after changing `frontend/.env`. |

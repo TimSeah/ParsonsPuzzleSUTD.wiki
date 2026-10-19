@@ -1,5 +1,3 @@
-# Development
-
 ## Scripts
 
 Run these from the repository root.

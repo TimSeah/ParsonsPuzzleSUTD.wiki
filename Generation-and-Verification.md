@@ -1,5 +1,3 @@
-# Generation and verification
-
 When a student asks for an **AI generated** puzzle, the backend (`backend/services/generationService.js`) either reuses a verified puzzle or creates a new one.
 
 ## Flow

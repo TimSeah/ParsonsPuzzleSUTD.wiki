@@ -1,5 +1,3 @@
-# Student guide
-
 ## Build a proof
 
 Each puzzle shows the statement to prove, a list of **Available steps** and an empty **Your proof** column. Put the steps in the order that proves the statement.

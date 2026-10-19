@@ -1,5 +1,3 @@
-# Educator guide
-
 ## Dashboard
 
 Open **Educator** in the header. The dashboard shows how many puzzles exist, split by category and difficulty, and whether the server is **Online**.

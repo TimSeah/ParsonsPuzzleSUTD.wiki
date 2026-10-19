@@ -1,5 +1,3 @@
-# Architecture
-
 ```text
 Browser (React + Vite)
   ├── bundled puzzles (offline fallback)

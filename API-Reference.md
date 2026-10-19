@@ -1,5 +1,3 @@
-# API reference
-
 Base URL: `http://localhost:5001/api` in development. Requests and responses are JSON. There is no authentication.
 
 ## Health

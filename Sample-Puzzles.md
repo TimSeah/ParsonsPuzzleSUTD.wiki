@@ -1,5 +1,3 @@
-# Sample puzzles
-
 Six complete puzzles for trying the [educator tools](Educator-Guide).
 
 1. Open **Educator** and press **Create puzzle**.

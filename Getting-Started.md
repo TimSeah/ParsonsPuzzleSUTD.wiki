@@ -1,5 +1,3 @@
-# Getting started
-
 ## Try it without a backend
 
 ```bash

@@ -1,5 +1,3 @@
-# Database
-
 The backend stores everything in MongoDB. Use a local MongoDB server or an Atlas cluster.
 
 ## Connect

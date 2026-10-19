@@ -1,5 +1,3 @@
-# Puzzle format
-
 The puzzles that ship with the app live in `frontend/src/data/puzzles/`, one file per category:
 
 | File | Category key |

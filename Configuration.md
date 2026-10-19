@@ -1,5 +1,3 @@
-# Configuration
-
 Each service reads its own environment file. Copy the example next to it and edit the copy. `.env` files are ignored by Git.
 
 ## Frontend: `frontend/.env`
