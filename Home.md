@@ -1,13 +1,13 @@
 # Parsons Puzzles SUTD
 
-Parsons Puzzles is a web app for practising mathematical proofs in SUTD 50.004 Algorithms. Students rebuild a proof by putting shuffled steps in the right order. Educators write and publish their own puzzles. Astra, the generation service, can create new puzzles with OpenAI and checks each proof with Lean 4 before a student sees it.
+Parsons Puzzles is a web app for practising mathematical proofs in SUTD 50.004 Algorithms. Students rebuild a proof by putting shuffled steps in the right order. Educators write and publish their own puzzles. Astra, the generation service, can create new puzzles with OpenAI and checks each proof with Lean 4 before a student sees it. Educators review new AI-generated puzzles before other students get them.
 
 ![Practice mode](images/student-practice.png)
 
 ## Using the app
 
 - [Student guide](Student-Guide): solving puzzles, practice and challenge modes, settings
-- [Educator guide](Educator-Guide): creating, previewing and publishing puzzles
+- [Educator guide](Educator-Guide): signing in, creating and publishing puzzles, and reviewing AI-generated ones
 - [Sample puzzles](Sample-Puzzles): ready-made puzzles to try the educator tools
 
 ## Running it

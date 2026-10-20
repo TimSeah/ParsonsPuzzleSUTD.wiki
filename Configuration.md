@@ -21,6 +21,21 @@ These values are bundled into the browser, so they must not contain secrets. Res
 | `FRONTEND_URL` | | Allowed CORS origin in production |
 | `TRUST_PROXY` | unset | Number of proxy hops, for example `1`, when behind a reverse proxy. Without it, rate limits see the proxy's IP. |
 
+**Educator sign-in**
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `EDUCATOR_KEY` | unset | Shared key for publishing, editing and reviewing puzzles. `educator` (from `.env.example`) works for local development only. In production the backend refuses that value and anything shorter than 16 characters. Without a valid key, those routes return `503`. |
+| `EDUCATOR_AUTH_WINDOW_MS`, `EDUCATOR_AUTH_MAX_FAILURES` | 15 min, `10` | Wrong keys allowed per IP before sign-in is blocked for the rest of the window |
+
+Generate a production key with:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(24).toString('base64url'))"
+```
+
+Everyone with the key can publish and review, so share it only with course staff, and change it if it leaks.
+
 **Database**
 
 | Variable | Default | Purpose |
@@ -44,7 +59,7 @@ These values are bundled into the browser, so they must not contain secrets. Res
 | `OPENAI_POLL_INTERVAL_MS` | `2000` | Polling interval in background mode |
 | `OPENAI_REPAIR_ATTEMPTS` | `2` | Extra attempts after a malformed or rejected proof |
 | `LEAN_VERIFY_URL` | `http://localhost:3001/verify` | Lean worker endpoint |
-| `LEAN_TIMEOUT_MS` | `30000` | Timeout for a Lean check, including queue time |
+| `LEAN_TIMEOUT_MS` | `90000` | Timeout for a whole Lean check: queue time, compile and the trusted kernel re-check |
 
 **Limits**
 
@@ -69,5 +84,5 @@ Set these in the environment of the worker process (or the `lean-worker` service
 | `PORT` | `3001` | Port |
 | `LEAN_MAX_CONCURRENT` | `1` | Compiles running at once. Each one loads Mathlib and uses a lot of memory. |
 | `LEAN_MAX_QUEUE` | `2` | Requests allowed to wait. Further requests get `503`. |
-| `LEAN_TIMEOUT_MS` | `30000` | Default compile timeout (capped at 30 seconds) |
+| `LEAN_TIMEOUT_MS` | `30000` | Default compile timeout when the request doesn't set one. The compile and the kernel re-check are each capped at 30 seconds. |
 | `MAX_SOURCE_BYTES` | `20000` | Largest Lean source accepted |

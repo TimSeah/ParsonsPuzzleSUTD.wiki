@@ -10,5 +10,10 @@
 | Generation times out | Check worker health and backend logs. The OpenAI, Lean and frontend timeouts are separate settings (see [Configuration](Configuration)). |
 | 429 from `/api/generate` | A generation limit was hit. The `error` field says which one (see [API reference](API-Reference#limits)). |
 | CORS error in the browser | In development only `localhost` and `127.0.0.1` origins are allowed. In production, `FRONTEND_URL` must match the site's origin exactly. |
+| "Educator sign-in is not set up" (503) | `EDUCATOR_KEY` isn't set in `backend/.env`, or in production it is `educator` or shorter than 16 characters. Restart the backend after changing it. |
+| "That educator key is not correct" | The key doesn't match `EDUCATOR_KEY` on the server. Keys are case-sensitive. |
+| "Too many failed sign-in attempts" (429) | Ten wrong keys from your network in 15 minutes. Wait, or restart the backend in development. |
+| Generated puzzle isn't offered to other students | It is waiting in the Educator page's review queue. Approve it there. |
+| Lean checks time out right after a restart | The first `import Mathlib` reads several GB from disk. Warm it up with the check on [Getting started](Getting-Started#6-check-it-works), and on Windows exclude the `.elan` and `lean-worker/.lake` folders from antivirus scanning. |
 | Published puzzle is missing | Reload the Student page. If the publish dialog said the server was unavailable, the puzzle is only in your browser. |
 | Port already in use | Stop the other process, or change the port and the URL that points to it. |

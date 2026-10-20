@@ -4,7 +4,7 @@ Each puzzle shows the statement to prove, a list of **Available steps** and an e
 
 - **Drag** a step by its grip (⋮⋮) into your proof, or between positions. On a touch screen, press and hold briefly before dragging so the page can still scroll.
 - **Tap +** to add a step to the end of your proof, then use **↑** and **↓** to move it and **✕** to remove it.
-- Some steps contain a **dropdown** (for example ≤ / = / ≥, or O / Ω / Θ). Pick the symbol that makes the step correct.
+- Some steps contain **symbol buttons**, shown as a dashed **?** (for example ≤ / = / ≥, or O / Ω / Θ). Click or tap one to cycle through the symbols and stop at the one that makes the step correct. Symbols are graded with the step.
 - **Reset** clears your proof. **Show solution** reveals the answer.
 
 On a phone your proof sits above the available steps, and the tabs at the bottom switch between Student, Educator and Feedback.
@@ -13,7 +13,7 @@ On a phone your proof sits above the available steps, and the tabs at the bottom
 
 ## Practice and challenge
 
-**Practice** gives feedback as you go: a score, how many steps are placed and in the right position, and hints you can open.
+**Practice** gives feedback as you go: a score, how many steps are placed and in the right position, how many steps have a wrong or missing symbol, and hints you can open.
 
 **Challenge** hides the result until you submit. Pick one of three rules:
 
@@ -36,6 +36,8 @@ The **Puzzle settings** panel (a sheet behind the settings button on a phone) co
 - **Topics**: pick any number, or none for any topic. Bundled puzzles are matched by their tags, so some combinations have no puzzles.
 
 Press **New puzzle** to apply the settings. If the server is offline, the app says so and uses the bundled puzzles.
+
+A newly generated puzzle comes with a note that an educator hasn't reviewed it yet. Lean has checked the proof, but not the wording. If something reads oddly, say so on the Feedback page. Other students only get the puzzle once an educator approves it.
 
 ## Other features
 

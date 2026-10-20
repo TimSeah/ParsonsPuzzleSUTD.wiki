@@ -1,18 +1,35 @@
 ## Dashboard
 
-Open **Educator** in the header. The dashboard shows how many puzzles exist, split by category and difficulty, and whether the server is **Online**.
+Open **Educator** in the header. The dashboard shows how many puzzles exist, split by category and difficulty, and whether the server is **Online**. Anyone can browse it.
 
-![Educator dashboard](images/educator-dashboard.png)
+![Educator dashboard with the review queue](images/educator-dashboard.png)
 
-Start a puzzle with **Create puzzle**, or pick a category under **Quick create** to start with that category selected.
+## Sign in
+
+Publishing and reviewing need the educator key, which the course team sets as `EDUCATOR_KEY` on the server (see [Configuration](Configuration#backend-backendenv)). Press **Sign in** and enter it. It is kept until you close the tab or press **Sign out**.
+
+If you publish without signing in, or the key has changed on the server, the sign-in box opens and the puzzle is saved once you sign in. Ten wrong keys in 15 minutes block sign-in from that network for a while.
+
+## Review AI-generated puzzles
+
+Lean checks that a generated proof is correct, not that it proves what the puzzle says. A new AI-generated puzzle goes only to the student who asked for it until an educator approves it. These puzzles wait in the **Review queue**.
+
+For each puzzle, compare the statement with the Lean theorem. Open **Steps in the intended order** to read the proof as students will, and **Lean theorem** for the formal statement and the axioms it uses.
+
+- **Approve**: other students can now get the puzzle.
+- **Reject…**: the puzzle is never served again. You can add a short reason.
+
+Puzzles generated before the queue existed count as approved.
 
 ## Create a puzzle
+
+Start a puzzle with **Create puzzle**, or pick a category under **Quick create** to start with that category selected.
 
 The form has three sections. If something is missing when you publish, the message appears under the field that needs fixing.
 
 **Details**
 
-- **Category**: Big O Notation, Mathematical Induction, Recursion or Set Theory.
+- **Category**: Big O Notation, Mathematical Induction, Recursion, Set Theory, Logic, Combinatorics, Graph Theory or Data Structures.
 - **Difficulty**: Easy, Medium or Hard.
 - **Title (LaTeX)**, for example `\text{Prove } n^2 + n^3 = \Theta(n^3)`.
 - **Display title**: the same title as plain text, used where LaTeX isn't rendered.
@@ -30,7 +47,7 @@ The form has three sections. If something is missing when you publish, the messa
 
 Switch to **Preview** to see the puzzle as students will and try solving it. Then press **Publish puzzle**.
 
-Puzzles created here are not checked by Lean. Only AI-generated puzzles are (see [Generation and verification](Generation-and-Verification)).
+Puzzles created here are not checked by Lean and skip the review queue. Only AI-generated puzzles are (see [Generation and verification](Generation-and-Verification)).
 
 ## LaTeX tips
 
@@ -39,15 +56,22 @@ Puzzles created here are not checked by Lean. Only AI-generated puzzles are (see
 - Relations: `\le`, `\ge`, `\neq`, `\in`, `\notin`, `\subseteq`
 - Type one backslash in the form. Double backslashes are only needed when editing JSON files directly.
 
-To make students choose a symbol, put a placeholder in a step. It renders as a dropdown:
+To make students choose a symbol, put a placeholder in a step with the correct symbol after a colon. It renders as a button that students click to cycle through the choices, and the symbol is graded with the step:
+
+```
+0 {{op:\leq}} f(n)              n {{op:\geq|>}} 1              f(n) = {{complexity:O}}(g(n))
+```
+
+Use `|` when more than one symbol makes the step true. The form rejects a placeholder without an answer, or with an answer that isn't one of its choices. In **Preview** and in the step list the answers are filled in.
 
 | Placeholder | Choices |
 | --- | --- |
-| `{{op}}` | <, ≤, =, ≥, >, ≠ |
-| `{{complexity}}` | O, Ω, Θ |
-| `{{quantifier}}` | ∀, ∃, ∃!, ∄ |
-| `{{logic}}` | ∧, ∨, ¬ |
-| `{{setop}}` | ∈, ∉, ⊂, ⊆, ⊃, ⊇, ∅ |
+| `{{op:…}}` | `<` `\leq` `=` `\geq` `>` `\neq` (`\le`, `\ge` and `\ne` also work) |
+| `{{complexity:…}}` | `O` `\Omega` `\Theta` |
+| `{{quantifier:…}}` | `\forall` `\exists` `\exists!` `\nexists` |
+| `{{logic:…}}` | `\land` `\lor` `\neg` |
+| `{{setop:…}}` | `\in` `\notin` `\subseteq` `\subset` `\supseteq` `\supset` |
+| `{{cupcap:…}}` | `\cap` `\cup` `\setminus` |
 
 ## Publishing and backups
 
