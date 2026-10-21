@@ -28,6 +28,22 @@ The first Lean build downloads Lean and the Mathlib cache, so it takes a while a
 
 **API address**: the frontend's API URL is fixed at build time by the `VITE_API_BASE_URL` build argument (`http://localhost:5000/api`). Change it before building for other machines.
 
+## Demo site
+
+[timseah.github.io/ParsonsPuzzleSUTD](https://timseah.github.io/ParsonsPuzzleSUTD/) is a static build of the frontend on GitHub Pages, published by `.github/workflows/pages.yml` whenever `frontend/` changes on `main`.
+
+Pages can only serve files, so `npm run build:demo` (`vite build --mode demo`) swaps the API client for `frontend/src/demo/demoApi.js`, which keeps everything in the browser's `localStorage`:
+
+| Feature | In the demo |
+| --- | --- |
+| Bundled puzzles, practice and challenge | Same as the full app |
+| AI generated | A fixed set of sample puzzles (`demo/samplePuzzles.js`) whose Lean proofs were checked with the real worker |
+| Educator sign-in | Not needed |
+| Publishing, review queue | Work, but only in that browser |
+| Feedback | Accepted, not sent |
+
+A banner on every page says this. To try the demo locally, run `npm run dev:demo`. Normal builds don't include the demo code. If you add sample puzzles, check their Lean proofs with the worker first.
+
 ## Without Docker
 
 - **Frontend**: set `VITE_API_BASE_URL` to the deployed API, run `npm run build`, and serve `frontend/dist/` from any static host with all routes falling back to `index.html`.

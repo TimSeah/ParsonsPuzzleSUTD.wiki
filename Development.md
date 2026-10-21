@@ -13,6 +13,7 @@ Run these from the repository root.
 | `npm run dev:fullstack` | Same as `npm start` |
 | `npm run build` | Production build in `frontend/dist/` |
 | `npm run preview` | Serve the production build |
+| `npm run dev:demo`, `npm run build:demo` | Run or build the in-browser demo (see [Deployment](Deployment#demo-site)) |
 | `npm run lint` | ESLint for all three packages |
 | `npm test` | Frontend, backend, Lean worker and launcher tests |
 | `npm run test:frontend`, `test:backend`, `test:lean`, `test:scripts` | One suite |
@@ -41,8 +42,9 @@ GitHub Actions runs on every pull request and on pushes to `main`:
 
 | Workflow | Jobs |
 | --- | --- |
-| `ci.yml` | Lint, build and all tests on Node 22 and 24, then `npm run doctor`. Builds the frontend and backend Docker images. Validates `docker-compose.yml` and the dev container. |
+| `ci.yml` | Lint, build (including the demo) and all tests on Node 22 and 24, then `npm run doctor`. Builds the frontend and backend Docker images. Validates `docker-compose.yml` and the dev container. |
 | `lean-worker-image.yml` | When `lean-worker/` changes: builds the Lean image, then checks it accepts a correct proof (with the kernel re-check), rejects a wrong one, rejects `sorry` and `native_decide`, and that the kernel re-check catches a forged theorem (about 12 minutes) |
+| `pages.yml` | On pushes to `main` that touch `frontend/`, or on demand: builds the demo and publishes it to GitHub Pages |
 
 ## Conventions
 

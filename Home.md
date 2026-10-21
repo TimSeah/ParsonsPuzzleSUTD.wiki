@@ -4,6 +4,8 @@ Parsons Puzzles is a web app for practising mathematical proofs in SUTD 50.004 A
 
 ![Practice mode](images/student-practice.png)
 
+**[Try the demo](https://timseah.github.io/ParsonsPuzzleSUTD/)**: the whole app running in your browser, with sample AI puzzles and no sign-in (see [Deployment](Deployment#demo-site)).
+
 ## Using the app
 
 - [Student guide](Student-Guide): solving puzzles, practice and challenge modes, settings
