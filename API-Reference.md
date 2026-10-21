@@ -24,7 +24,7 @@ Authorization: Bearer <EDUCATOR_KEY>
 
 | Request | Purpose |
 | --- | --- |
-| `GET /puzzles` | Active puzzles that aren't waiting for review or rejected. Query: `category`, `difficulty`, `tags`, `search`, `limit` (default 50), `offset`. Returns `{ puzzles, pagination }`. |
+| `GET /puzzles` | Active puzzles that aren't waiting for review or rejected. Query: `category`, `difficulty`, `tags`, `search`, `source` (`local`, `educator` or `llm-generated`; anything else is `400 INVALID_SOURCE`), `limit` (default 50), `offset`. Returns `{ puzzles, pagination }`. |
 | `GET /puzzles/:id` | One puzzle, or `404` |
 | `GET /puzzles/category/:category` | Puzzles in a category. Query: `difficulty`, `limit`, `offset`. |
 | `GET /puzzles/stats/summary` | Total and per-category counts |
@@ -44,7 +44,7 @@ Categories: `big-o`, `induction`, `set-theory`, `recursion`, `logic`, `combinato
 { "userId": "anon_…", "requestId": "…", "difficulty": "medium", "topics": ["induction"] }
 ```
 
-The response is the puzzle plus `source` (`"cache"` for a reused puzzle or `"generated"` for a new one) and `review` (`"pending"` for a new puzzle no educator has approved yet, otherwise `"approved"`).
+A reused puzzle can be a verified AI puzzle or one an educator published. The response is the puzzle plus `source` (`"cache"` for a reused puzzle or `"generated"` for a new one) and `review` (`"pending"` for a new puzzle no educator has approved yet, otherwise `"approved"`).
 
 `POST /generate/:puzzleId/tried` with `{ "userId": "…", "completed": true }` records an attempt, or a completion when `completed` is `true`. Returns `204`.
 

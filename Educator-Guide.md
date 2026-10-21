@@ -75,7 +75,7 @@ Use `|` when more than one symbol makes the step true. The form rejects a placeh
 
 ## Publishing and backups
 
-Publishing saves the puzzle to the course database, and students can load it straight away. A copy is also kept in your browser.
+Publishing saves the puzzle to the course database. Students get it from **New puzzle**, with either **Bundled** or **AI generated** selected, if it matches their difficulty and topics. A copy is also kept in your browser.
 
 If the server can't be reached, the puzzle is saved in your browser only and a category JSON file is downloaded. The dialog tells you students can't see it yet. Publish again once the server is back, or give the file to the project maintainer to import. Don't replace a bundled puzzle file with it: it only contains the puzzles saved in your browser.
 

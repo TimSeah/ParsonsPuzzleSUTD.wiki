@@ -2,7 +2,7 @@ When a student asks for an **AI generated** puzzle, the backend (`backend/servic
 
 ## Flow
 
-1. **Reuse first.** Look for an active puzzle that matches the difficulty and topics, passed Lean under the current policy version, isn't waiting for review or rejected, and this user hasn't seen. If one exists, return it. This doesn't touch OpenAI and doesn't count against the limits.
+1. **Reuse first.** Look for an active puzzle that matches the difficulty and topics and isn't waiting for review or rejected: either an AI puzzle that passed Lean under the current policy version, or a puzzle an educator published (trusted, not Lean-checked), and this user hasn't seen. If one exists, return it. This doesn't touch OpenAI and doesn't count against the limits.
 2. **Check limits.** One fresh generation per user at a time, a cap per backend process, and daily caps per user and per IP (see [API reference](API-Reference#limits)).
 3. **Ask OpenAI** for a puzzle as structured JSON: the statement, the student-facing steps, and a complete Lean theorem. Easy puzzles have 4–7 steps, Medium 7–10, Hard 9–12.
 4. **Check the contract** (`puzzleContract.js`): required fields, unique step IDs, a valid solution order, and that each step's `leanFragment` appears in the Lean source in solution order. This ties the steps students arrange to the proof Lean checks.

@@ -34,6 +34,7 @@ npm --prefix backend run migrate
 The script reads `frontend/src/data/puzzles/` and connects using `backend/.env`; the API doesn't need to be running.
 
 - Puzzles with an existing ID are **overwritten** and marked active again. Back up any edited puzzles first.
+- Imported puzzles are stored with `source: "local"`, so they aren't served as educator puzzles. Databases imported before October 2026 stored them as `educator`; run the import again to fix that.
 - Other puzzles are left alone.
 - If it can't connect, it says so and exits with an error. A single puzzle that fails is reported and skipped, so read the output.
 

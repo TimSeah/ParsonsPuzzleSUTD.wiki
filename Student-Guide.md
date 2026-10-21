@@ -31,7 +31,7 @@ Showing the solution turns off **Submit** for that puzzle. Challenge progress is
 
 The **Puzzle settings** panel (a sheet behind the settings button on a phone) controls the next puzzle:
 
-- **Bundled** uses the puzzles that ship with the app. **AI generated** asks the server for a Lean-verified puzzle you haven't seen, and creates a new one if none is left.
+- **Bundled** uses the puzzles that ship with the app, plus puzzles your educators published while the server is online. **AI generated** asks the server for a puzzle you haven't seen: a Lean-verified AI puzzle or one your educators published. If none is left, it creates a new one.
 - **Difficulty**: Easy, Medium or Hard.
 - **Topics**: pick any number, or none for any topic. Bundled puzzles are matched by their tags, so some combinations have no puzzles.
 
